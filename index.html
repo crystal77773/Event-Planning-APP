@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gatherly | Event planning made personal</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Gatherly home">
+      <span class="brand-mark">G</span>
+      <span>gatherly</span>
+    </a>
+    <nav class="top-nav" aria-label="Main navigation">
+      <a href="#examples">Ideas</a>
+      <button class="nav-link" id="creatorAccess" type="button">Creator view</button>
+      <button class="outline-button" id="newEventTop" type="button">+ New event</button>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero-section">
+      <div class="hero-copy">
+        <p class="eyebrow">PLAN BRIGHTER. GATHER BETTER.</p>
+        <h1>Make room<br>for <em>memories.</em></h1>
+        <p class="hero-text">A thoughtful place to plan your next gathering, create an invitation that feels like you, and keep every guest in the loop.</p>
+        <div class="hero-actions">
+          <button class="primary-button" id="heroNewEvent" type="button">Plan an event <span>↗</span></button>
+          <a class="text-button" href="#examples">Browse ideas <span>↓</span></a>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="A layered celebration invitation preview">
+        <div class="sun-stamp">YOU'RE<br>INVITED</div>
+        <div class="hero-card hero-card-back"></div>
+        <div class="hero-card hero-card-front">
+          <span class="mini-label">SAVE THE DATE</span>
+          <strong>Sunday<br>in bloom</strong>
+          <span class="card-detail">A garden lunch · 12:30 PM</span>
+          <span class="card-flourish">✦</span>
+        </div>
+        <div class="hero-note">made with care <span>♥</span></div>
+      </div>
+    </section>
+
+    <section class="workspace-section" id="workspace">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">YOUR GATHERINGS</p>
+          <h2>Everything in one place.</h2>
+        </div>
+        <div class="view-switcher" role="tablist" aria-label="Workspace view">
+          <button class="view-tab active" data-view="guest" role="tab" aria-selected="true" type="button">Guest view</button>
+          <button class="view-tab" data-view="creator" role="tab" aria-selected="false" type="button">Creator view</button>
+        </div>
+      </div>
+
+      <div class="role-note" id="roleNote"><span class="status-dot"></span> You are viewing your guest workspace</div>
+
+      <div class="guest-view" id="guestView">
+        <div class="dashboard-grid">
+          <div class="panel create-panel">
+            <div class="panel-topline"><span class="panel-number">01</span><span class="panel-tag">QUICK START</span></div>
+            <h3>Start an event</h3>
+            <p>Give your gathering a home. You can always add the details later.</p>
+            <button class="dark-button" id="openEventForm" type="button">Create event <span>+</span></button>
+          </div>
+          <div class="panel stats-panel">
+            <div class="panel-topline"><span class="panel-number">02</span><span class="panel-tag">YOUR SPACE</span></div>
+            <div class="stat-row"><div><strong id="eventCount">0</strong><span>my events</span></div><div><strong id="guestCount">0</strong><span>my guests</span></div></div>
+            <p class="small-copy">Your plans stay on this device and are ready whenever inspiration strikes.</p>
+          </div>
+          <div class="panel search-panel">
+            <div class="panel-topline"><span class="panel-number">03</span><span class="panel-tag">FIND AN IDEA</span></div>
+            <label for="ideaSearch">Search invitations</label>
+            <div class="search-wrap"><span aria-hidden="true">⌕</span><input id="ideaSearch" type="search" placeholder="Try “birthday” or “dinner”"></div>
+            <div class="search-results" id="searchResults" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="saved-section">
+          <div class="subheading"><h3>My events</h3><span id="eventSummary">Your saved plans</span></div>
+          <div class="event-list" id="eventList"><div class="empty-state">No events yet. Your next lovely plan starts here.</div></div>
+        </div>
+        <div class="saved-section guests-section">
+          <div class="subheading"><h3>My guests</h3><span>Everyone you've invited</span></div>
+          <div class="guest-list" id="guestList"><div class="empty-state">Guest names will appear here once you create an event.</div></div>
+        </div>
+      </div>
+
+      <div class="creator-view hidden" id="creatorView">
+        <div class="creator-banner"><div><p class="eyebrow">PRIVATE CREATOR STUDIO</p><h3>Design the feeling before the details.</h3><p>Build a warm, memorable invitation that makes people want to say yes.</p></div><div class="creator-seal">C<br>R<br>E<br>A<br>T<br>E</div></div>
+        <div class="creator-grid">
+          <div class="panel design-panel"><div class="panel-topline"><span class="panel-number">01</span><span class="panel-tag">INVITATION DESIGNER</span></div><label for="designTitle">Invitation title</label><input id="designTitle" value="A little something special" type="text"><label for="designMessage">Your message</label><textarea id="designMessage" rows="4">Come celebrate the good things with us.</textarea><div class="design-actions"><button class="primary-button" id="saveDesign" type="button">Save design <span>↗</span></button><span id="designStatus" class="save-status"></span></div></div>
+          <div class="invitation-preview" id="invitationPreview"><span class="mini-label">YOU'RE INVITED</span><h3 id="previewTitle">A little something special</h3><p id="previewMessage">Come celebrate the good things with us.</p><span class="preview-star">✦</span><div class="preview-footer">WITH LOVE · GATHERLY</div></div>
+        </div>
+        <div class="creator-permission"><span>✦</span> Creator view is private to the person designing the invitation. Guests only see the final event details.</div>
+      </div>
+    </section>
+
+    <section class="examples-section" id="examples">
+      <div class="section-heading examples-heading"><div><p class="eyebrow">A LITTLE INSPIRATION</p><h2>Begin with a feeling.</h2></div><span class="example-count">04 examples</span></div>
+      <div class="examples-grid" id="examplesGrid">
+        <article class="idea-card idea-pink" data-search="birthday brunch pink celebration"><span class="idea-icon">✦</span><p>birthday</p><h3>Brunch & bloom</h3><span class="idea-action">Use this idea ↗</span></article>
+        <article class="idea-card idea-gold" data-search="dinner supper evening gold"><span class="idea-icon">◒</span><p>dinner party</p><h3>Golden hour supper</h3><span class="idea-action">Use this idea ↗</span></article>
+        <article class="idea-card idea-green" data-search="garden picnic outdoor green"><span class="idea-icon">❋</span><p>weekend</p><h3>Slow garden picnic</h3><span class="idea-action">Use this idea ↗</span></article>
+        <article class="idea-card idea-black" data-search="shower celebration friends black"><span class="idea-icon">♡</span><p>celebration</p><h3>Just because</h3><span class="idea-action">Use this idea ↗</span></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="footer-brand"><span class="brand-mark">G</span><span>gatherly</span></div><p>Free for every reason to gather.</p><div class="credits"><span>CREATED BY</span><strong>CRYSTAL · PRAISE · CHRISTABEL</strong></div></footer>
+
+  <dialog id="eventDialog" class="event-dialog">
+    <form method="dialog" id="eventForm">
+      <button class="close-button" id="closeEventDialog" aria-label="Close event form" type="button">×</button>
+      <p class="eyebrow">NEW GATHERING</p><h2>Give it a name.</h2><p class="dialog-intro">A few details are enough to get started.</p>
+      <label for="eventName">Event name</label><input id="eventName" name="eventName" required placeholder="e.g. Maya's birthday brunch" type="text">
+      <div class="form-row"><div><label for="eventDate">Date</label><input id="eventDate" name="eventDate" required type="date"></div><div><label for="eventPlace">Where</label><input id="eventPlace" name="eventPlace" placeholder="Venue or home" type="text"></div></div>
+      <label for="eventGuests">Guest names <span>(separate with commas)</span></label><textarea id="eventGuests" name="eventGuests" rows="3" placeholder="Alex, Sam, Jordan"></textarea>
+      <button class="dark-button full-button" value="default" type="submit">Save event <span>↗</span></button>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
